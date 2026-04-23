@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SimENGLISH — TOEFL & IELTS AI Tutor</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f4ff;
+  --white:#fff;
+  --navy:#0b1d3a;
+  --blue:#1a56db;
+  --teal:#0ea5e9;
+  --green:#10b981;
+  --red:#ef4444;
+  --gold:#f59e0b;
+  --purple:#8b5cf6;
+  --gray:#64748b;
+  --light:#e2e8f0;
+  --card:#fff;
+  --shadow:0 4px 24px rgba(11,29,58,.10);
+  --shadow-lg:0 8px 40px rgba(11,29,58,.15);
+}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--navy);min-height:100vh;overflow-x:hidden}
+
+/* SCREEN SYSTEM */
+.screen{display:none;min-height:100vh;animation:fadeIn .4s ease both}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ SCREEN 1 — LANDING ══ */
+#screen-landing{
+  flex-direction:column;align-items:center;justify-content:center;
+  padding:32px 20px;
+  background:linear-gradient(135deg,#0b1d3a 0%,#1a3060 45%,#1e40af 100%);
+  position:relative;overflow:hidden;
+}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.18}
+.blob1{width:420px;height:420px;background:#06b6d4;top:-120px;right:-120px}
+.blob2{width:320px;height:320px;background:#7c3aed;bottom:-100px;left:-100px}
+.blob3{width:200px;height:200px;background:#10b981;bottom:80px;right:10%}
+
+.landing-content{position:relative;z-index:1;text-align:center;max-width:500px;width:100%}
+.logo-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  border-radius:100px;padding:8px 20px;
+  font-size:11px;color:rgba(255,255,255,.9);letter-spacing:3px;
+  text-transform:uppercase;font-weight:700;margin-bottom:24px;
+}
+.landing-title{font-size:clamp(30px,7vw,54px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:14px}
+.landing-title span{
+  background:linear-gradient(90deg,#38bdf8,#a78bfa);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.landing-sub{font-size:15px;color:rgba(255,255,255,.6);font-weight:300;line-height:1.7;margin-bottom:36px}
+
+.input-group{
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);
+  border-radius:14px;padding:6px 6px 6px 20px;
+  display:flex;align-items:center;gap:10px;margin-bottom:12px;
+  transition:border-color .2s;
+}
+.input-group:focus-within{border-color:rgba(255,255,255,.6)}
+.input-group input{
+  flex:1;background:none;border:none;outline:none;
+  font-family:'Sora',sans-serif;font-size:15px;color:#fff;font-weight:500;
+}
+.input-group input::placeholder{color:rgba(255,255,255,.4)}
+
+.btn-primary{
+  background:linear-gradient(135deg,#38bdf8,#1a56db);
+  color:#fff;border:none;border-radius:10px;padding:14px 28px;
+  font-family:'Sora',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.btn-primary:hover{transform:scale(1.03);box-shadow:0 6px 24px rgba(56,189,248,.4)}
+
+.score-targets{
+  display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:36px;
+}
+.score-target{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;padding:12px 20px;text-align:center;min-width:100px;
+}
+.score-target .st-score{font-size:20px;font-weight:800;color:#fff}
+.score-target .st-label{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+
+/* ══ SCREEN 2 — MODE SELECT ══ */
+#screen-mode{flex-direction:column;background:var(--bg)}
+.mode-header{
+  background:var(--navy);padding:20px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.mode-header .greeting{color:rgba(255,255,255,.55);font-size:12px;margin-bottom:2px}
+.mode-header .username{color:#fff;font-size:17px;font-weight:700}
+.logo-sm{
+  font-size:14px;font-weight:800;
+  background:linear-gradient(90deg,#38bdf8,#a78bfa);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px;
+}
+.mode-body{padding:28px 24px;max-width:840px;margin:0 auto;width:100%}
+.section-title{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.section-sub{font-size:13px;color:var(--gray);margin-bottom:26px}
+
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:28px}
+.mode-card{
+  background:var(--card);border-radius:18px;padding:22px;
+  border:2px solid transparent;cursor:pointer;
+  transition:all .2s;box-shadow:var(--shadow);
+}
+.mode-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.mode-card.selected{border-color:var(--blue);background:#eff6ff}
+.mc-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px}
+.mc-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.mc-sub{font-size:12px;color:var(--gray);line-height:1.5}
+.mc-badge{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.5px}
+
+.mode-structure .mc-icon{background:#eff6ff;color:#1a56db}
+.mode-structure .mc-badge{background:#eff6ff;color:#1a56db}
+.mode-written .mc-icon{background:#fdf4ff;color:#7c3aed}
+.mode-written .mc-badge{background:#fdf4ff;color:#7c3aed}
+.mode-reading .mc-icon{background:#f0fdf4;color:#10b981}
+.mode-reading .mc-badge{background:#f0fdf4;color:#10b981}
+.mode-grammar .mc-icon{background:#fff7ed;color:#f59e0b}
+.mode-grammar .mc-badge{background:#fff7ed;color:#f59e0b}
+.mode-ielts .mc-icon{background:#fef2f2;color:#ef4444}
+.mode-ielts .mc-badge{background:#fef2f2;color:#ef4444}
+.mode-fullmock .mc-icon{background:#f5f3ff;color:#6d28d9}
+.mode-fullmock .mc-badge{background:#f5f3ff;color:#6d28d9}
+
+.config-row{
+  background:var(--card);border-radius:16px;padding:20px 24px;
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+  margin-bottom:20px;box-shadow:var(--shadow);
+}
+.config-item{display:flex;flex-direction:column;gap:6px}
+.config-item label{font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.5px;text-transform:uppercase}
+.config-item select{
+  font-family:'Sora',sans-serif;font-size:14px;font-weight:600;color:var(--navy);
+  border:1.5px solid var(--light);border-radius:8px;padding:8px 12px;
+  background:var(--bg);cursor:pointer;outline:none;
+}
+.btn-start{
+  width:100%;background:linear-gradient(135deg,#1a56db,#0ea5e9);
+  color:#fff;border:none;border-radius:14px;padding:18px;
+  font-family:'Sora',sans-serif;font-size:16px;font-weight:700;
+  cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(26,86,219,.3);
+}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(26,86,219,.4)}
+.btn-start:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ══ SCREEN 3 — EXAM ══ */
+#screen-exam{flex-direction:column;background:#f8faff}
+.exam-topbar{
+  background:var(--navy);padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+}
+.exam-mode-tag{
+  background:rgba(255,255,255,.12);border-radius:8px;
+  padding:6px 12px;font-size:12px;font-weight:700;color:#fff;letter-spacing:.5px;
+}
+.exam-user{color:rgba(255,255,255,.55);font-size:13px;margin-left:12px}
+.timer-wrap{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.1);border-radius:10px;padding:8px 16px;
+}
+.timer-display{font-size:18px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.timer-display.urgent{color:#f87171;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+.exam-progress-bar{height:4px;background:rgba(255,255,255,.1)}
+.exam-progress-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#a78bfa);transition:width .4s ease}
+
+.exam-body{display:flex;flex:1;overflow:hidden}
+.question-nav{
+  width:200px;flex-shrink:0;background:#fff;
+  border-right:1px solid var(--light);padding:20px 16px;overflow-y:auto;
+}
+.nav-title{font-size:11px;font-weight:700;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.nav-btn{
+  aspect-ratio:1;border-radius:8px;border:1.5px solid var(--light);
+  background:#fff;font-size:12px;font-weight:600;color:var(--gray);
+  cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;
+}
+.nav-btn:hover{border-color:var(--blue);color:var(--blue)}
+.nav-btn.answered{background:#eff6ff;border-color:var(--blue);color:var(--blue)}
+.nav-btn.current{background:var(--blue);border-color:var(--blue);color:#fff}
+.nav-btn.correct{background:#d1fae5;border-color:var(--green);color:var(--green)}
+.nav-btn.wrong{background:#fee2e2;border-color:var(--red);color:var(--red)}
+
+.nav-legend{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--gray)}
+.legend-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+
+.question-area{flex:1;overflow-y:auto;padding:32px 40px}
+
+.q-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.q-number{background:var(--navy);color:#fff;border-radius:10px;padding:6px 14px;font-size:13px;font-weight:700}
+.q-category{background:var(--bg);color:var(--gray);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600}
+.q-difficulty{border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700}
+.diff-easy{background:#d1fae5;color:#059669}
+.diff-medium{background:#fef3c7;color:#d97706}
+.diff-hard{background:#fee2e2;color:#dc2626}
+.q-exam-tag{border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700;background:#f5f3ff;color:#6d28d9}
+
+/* PASSAGE BOX for reading */
+.passage-box{
+  background:#fffdf5;border:1px solid #fde68a;border-left:4px solid var(--gold);
+  border-radius:12px;padding:20px 24px;margin-bottom:20px;
+  font-family:'Lora',serif;font-size:14px;line-height:1.85;color:#374151;
+}
+.passage-label{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;font-family:'Sora',sans-serif}
+
+.q-text{
+  font-family:'Lora',serif;font-size:17px;line-height:1.75;color:var(--navy);
+  margin-bottom:24px;padding:22px 24px;background:#fff;
+  border-radius:14px;border-left:4px solid var(--blue);box-shadow:var(--shadow);
+}
+
+/* Underline highlight for Written Expression */
+.underline-a{text-decoration:underline;text-decoration-color:#1a56db;font-weight:600;color:#1a56db}
+.underline-b{text-decoration:underline;text-decoration-color:#7c3aed;font-weight:600;color:#7c3aed}
+.underline-c{text-decoration:underline;text-decoration-color:#059669;font-weight:600;color:#059669}
+.underline-d{text-decoration:underline;text-decoration-color:#dc2626;font-weight:600;color:#dc2626}
+
+.options-list{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.option-btn{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:14px 18px;background:#fff;border:2px solid var(--light);
+  border-radius:12px;cursor:pointer;transition:all .15s;
+  text-align:left;font-family:'Sora',sans-serif;width:100%;
+}
+.option-btn:hover:not(:disabled){border-color:var(--blue);background:#eff6ff}
+.option-btn.selected{border-color:var(--blue);background:#eff6ff}
+.option-btn.correct{border-color:var(--green);background:#f0fdf4}
+.option-btn.wrong{border-color:var(--red);background:#fef2f2}
+.option-btn:disabled{cursor:default}
+
+.option-letter{
+  width:32px;height:32px;border-radius:8px;background:var(--bg);
+  border:1.5px solid var(--light);display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:var(--gray);flex-shrink:0;
+}
+.option-btn.selected .option-letter{background:var(--blue);border-color:var(--blue);color:#fff}
+.option-btn.correct .option-letter{background:var(--green);border-color:var(--green);color:#fff}
+.option-btn.wrong .option-letter{background:var(--red);border-color:var(--red);color:#fff}
+.option-text{font-size:14px;color:var(--navy);line-height:1.5;padding-top:5px}
+
+.explanation-box{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1px solid #bfdbfe;
+  border-radius:14px;padding:20px 24px;margin-bottom:24px;display:none;
+}
+.explanation-box.show{display:block;animation:fadeIn .3s ease}
+.explanation-title{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.explanation-text{font-size:14px;color:var(--navy);line-height:1.7}
+
+.grammar-rule-box{
+  background:#fdf4ff;border:1px solid #e9d5ff;border-radius:12px;
+  padding:14px 18px;margin-bottom:16px;display:none;
+}
+.grammar-rule-box.show{display:block;animation:fadeIn .3s ease}
+.grammar-rule-label{font-size:10px;font-weight:700;color:#7c3aed;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.grammar-rule-text{font-size:13px;color:#4c1d95;line-height:1.6}
+
+.exam-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:16px;border-top:1px solid var(--light);
+}
+.btn-nav{
+  display:flex;align-items:center;gap:8px;background:#fff;
+  border:1.5px solid var(--light);border-radius:10px;padding:10px 20px;
+  font-family:'Sora',sans-serif;font-size:14px;font-weight:600;color:var(--navy);
+  cursor:pointer;transition:all .15s;
+}
+.btn-nav:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+.btn-nav:disabled{opacity:.4;cursor:not-allowed}
+.btn-submit-exam{
+  background:linear-gradient(135deg,var(--green),#059669);
+  color:#fff;border:none;border-radius:10px;padding:10px 24px;
+  font-family:'Sora',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .15s;
+}
+.btn-submit-exam:hover{transform:scale(1.03)}
+
+/* ══ SCREEN 4 — RESULT ══ */
+#screen-result{
+  flex-direction:column;align-items:center;
+  justify-content:flex-start;padding:40px 20px 60px;background:var(--bg);
+}
+.result-card{
+  background:#fff;border-radius:24px;padding:40px;
+  max-width:660px;width:100%;box-shadow:var(--shadow-lg);text-align:center;
+}
+.result-emoji{font-size:56px;margin-bottom:14px;display:block}
+.result-title{font-size:26px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.result-sub{font-size:14px;color:var(--gray);margin-bottom:28px}
+
+.score-circle{
+  width:140px;height:140px;border-radius:50%;margin:0 auto 28px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;
+}
+.score-circle svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.score-num{font-size:30px;font-weight:800;color:var(--navy);line-height:1}
+.score-lbl{font-size:11px;color:var(--gray);font-weight:600;letter-spacing:1px;text-transform:uppercase}
+
+/* TOEFL score estimate */
+.toefl-estimate{
+  background:linear-gradient(135deg,#eff6ff,#f5f3ff);
+  border:1px solid #bfdbfe;border-radius:14px;padding:16px 20px;
+  margin-bottom:24px;text-align:left;
+}
+.te-label{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.te-scores{display:flex;gap:20px;flex-wrap:wrap}
+.te-item{display:flex;flex-direction:column;gap:2px}
+.te-item .ti-num{font-size:20px;font-weight:800;color:var(--navy)}
+.te-item .ti-lbl{font-size:11px;color:var(--gray);font-weight:500}
+
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.result-stat{background:var(--bg);border-radius:14px;padding:16px 12px;text-align:center}
+.rs-num{font-size:22px;font-weight:800;margin-bottom:2px}
+.rs-lbl{font-size:10px;color:var(--gray);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+
+.result-breakdown{
+  text-align:left;border:1px solid var(--light);border-radius:14px;
+  overflow:hidden;margin-bottom:24px;max-height:280px;overflow-y:auto;
+}
+.rb-header{
+  background:var(--navy);padding:12px 20px;
+  font-size:11px;font-weight:700;color:rgba(255,255,255,.65);
+  letter-spacing:1px;text-transform:uppercase;
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;
+  position:sticky;top:0;
+}
+.rb-row{
+  padding:12px 20px;border-bottom:1px solid var(--light);
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;align-items:center;font-size:13px;
+}
+.rb-row:last-child{border-bottom:none}
+.rb-q{color:var(--navy);font-weight:500;line-height:1.4}
+.rb-badge{padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;white-space:nowrap;display:inline-block}
+.rb-correct{background:#d1fae5;color:#059669}
+.rb-wrong{background:#fee2e2;color:#dc2626}
+.rb-skip{background:#f1f5f9;color:#64748b}
+
+.result-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-retry,.btn-home{
+  flex:1;padding:14px;border-radius:12px;
+  font-family:'Sora',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .2s;border:none;
+}
+.btn-retry{background:linear-gradient(135deg,#1a56db,#0ea5e9);color:#fff;box-shadow:0 4px 16px rgba(26,86,219,.3)}
+.btn-retry:hover{transform:translateY(-2px)}
+.btn-home{background:var(--bg);color:var(--navy);border:2px solid var(--light)}
+.btn-home:hover{border-color:var(--navy)}
+
+/* LOADING */
+.loading-overlay{
+  position:fixed;inset:0;background:rgba(11,29,58,.75);
+  backdrop-filter:blur(4px);z-index:999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+}
+.loading-spinner{
+  width:50px;height:50px;border:4px solid rgba(255,255,255,.2);
+  border-top-color:#38bdf8;border-radius:50%;animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{color:#fff;font-size:15px;font-weight:500}
+.loading-dots::after{content:'';animation:dots 1.5s steps(3,end) infinite}
+@keyframes dots{0%{content:''}33%{content:'.'}66%{content:'..'}100%{content:'...'}}
+
+@media(max-width:640px){
+  .question-nav{display:none}
+  .question-area{padding:20px 16px}
+  .mode-grid{grid-template-columns:1fr 1fr}
+  .config-row{flex-direction:column;align-items:flex-start}
+  .te-scores{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SCREEN 1: LANDING ══ -->
+<div class="screen active" id="screen-landing">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="landing-content">
+    <div class="logo-badge">✦ SimENGLISH · AI-Powered</div>
+    <h1 class="landing-title">Raih Skor<br><span>TOEFL & IELTS</span></h1>
+    <p class="landing-sub">Latihan soal berbasis AI dengan penjelasan mendalam.<br>TOEFL Structure · Written Expression · IELTS Reading · Grammar</p>
+
+    <div class="input-group">
+      <span>👤</span>
+      <input type="text" id="name-input" placeholder="Masukkan nama kamu..." maxlength="40" autocomplete="off"/>
+    </div>
+    <button class="btn-primary" onclick="goToMode()" style="width:100%;padding:16px">
+      Mulai Latihan →
+    </button>
+
+    <div class="score-targets">
+      <div class="score-target">
+        <div class="st-score">550</div>
+        <div class="st-label">TOEFL ITP</div>
+      </div>
+      <div class="score-target">
+        <div class="st-score">7.5</div>
+        <div class="st-label">IELTS Band</div>
+      </div>
+      <div class="score-target">
+        <div class="st-score">AI</div>
+        <div class="st-label">Pembahasan</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 2: MODE SELECT ══ -->
+<div class="screen" id="screen-mode">
+  <div class="mode-header">
+    <div>
+      <div class="greeting">Selamat belajar,</div>
+      <div class="username" id="header-name">—</div>
+    </div>
+    <div class="logo-sm">SimENGLISH</div>
+  </div>
+  <div class="mode-body">
+    <div class="section-title">Pilih Mode Latihan</div>
+    <div class="section-sub">Soal dibuat otomatis oleh AI — variatif dan berpenjelasan setiap sesi</div>
+
+    <div class="mode-grid">
+      <div class="mode-card mode-structure" onclick="selectMode('Structure')" id="card-Structure">
+        <div class="mc-icon">🏗️</div>
+        <div class="mc-title">TOEFL Structure</div>
+        <div class="mc-sub">Lengkapi kalimat dengan struktur gramatikal yang benar (Part 1)</div>
+        <div class="mc-badge">TOEFL ITP · Part 1</div>
+      </div>
+      <div class="mode-card mode-written" onclick="selectMode('Written')" id="card-Written">
+        <div class="mc-icon">🔍</div>
+        <div class="mc-title">Written Expression</div>
+        <div class="mc-sub">Temukan kesalahan gramatikal pada bagian yang digaris bawahi (Part 2)</div>
+        <div class="mc-badge">TOEFL ITP · Part 2</div>
+      </div>
+      <div class="mode-card mode-reading" onclick="selectMode('Reading')" id="card-Reading">
+        <div class="mc-icon">📖</div>
+        <div class="mc-title">IELTS Reading</div>
+        <div class="mc-sub">Baca passage pendek dan jawab pertanyaan pemahaman teks</div>
+        <div class="mc-badge">IELTS Academic</div>
+      </div>
+      <div class="mode-card mode-grammar" onclick="selectMode('Grammar')" id="card-Grammar">
+        <div class="mc-icon">⚡</div>
+        <div class="mc-title">Cross-Exam Grammar</div>
+        <div class="mc-sub">Grammar yang berguna untuk TOEFL Structure dan IELTS Writing & Speaking</div>
+        <div class="mc-badge">TOEFL + IELTS</div>
+      </div>
+      <div class="mode-card mode-ielts" onclick="selectMode('IELTS')" id="card-IELTS">
+        <div class="mc-icon">🎯</div>
+        <div class="mc-title">IELTS Vocabulary</div>
+        <div class="mc-sub">Kosakata akademik tingkat tinggi untuk IELTS Writing dan Speaking Band 7+</div>
+        <div class="mc-badge">IELTS Band 7+</div>
+      </div>
+      <div class="mode-card mode-fullmock" onclick="selectMode('FullMock')" id="card-FullMock">
+        <div class="mc-icon">🏆</div>
+        <div class="mc-title">Full Simulation</div>
+        <div class="mc-sub">Simulasi lengkap: campuran TOEFL Structure, Written Expression & IELTS</div>
+        <div class="mc-badge">Full Mock Test</div>
+      </div>
+    </div>
+
+    <div class="config-row">
+      <div class="config-item">
+        <label>Jumlah Soal</label>
+        <select id="q-count">
+          <option value="5">5 Soal — Latihan Cepat</option>
+          <option value="10" selected>10 Soal — Standar</option>
+          <option value="15">15 Soal — Intensif</option>
+        </select>
+      </div>
+      <div class="config-item">
+        <label>Tingkat Kesulitan</label>
+        <select id="q-difficulty">
+          <option value="mixed" selected>Campuran</option>
+          <option value="easy">Mudah</option>
+          <option value="medium">Sedang</option>
+          <option value="hard">Sulit (Exam Level)</option>
+        </select>
+      </div>
+      <div class="config-item">
+        <label>Waktu</label>
+        <select id="q-time">
+          <option value="0">Tanpa Batas</option>
+          <option value="600" selected>10 Menit</option>
+          <option value="1200">20 Menit</option>
+          <option value="2400">40 Menit</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-start" id="btn-start" disabled onclick="startExam()">
+      Pilih mode terlebih dahulu
+    </button>
+  </div>
+</div>
+
+<!-- ══ SCREEN 3: EXAM ══ -->
+<div class="screen" id="screen-exam">
+  <div class="exam-topbar">
+    <div style="display:flex;align-items:center">
+      <div class="exam-mode-tag" id="exam-mode-tag">TOEFL</div>
+      <span class="exam-user" id="exam-name-tag">—</span>
+    </div>
+    <div class="timer-wrap">
+      <span style="font-size:16px">⏱️</span>
+      <div class="timer-display" id="timer-display">10:00</div>
+    </div>
+  </div>
+  <div class="exam-progress-bar">
+    <div class="exam-progress-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+  <div class="exam-body">
+    <div class="question-nav">
+      <div class="nav-title">Navigasi</div>
+      <div class="nav-grid" id="nav-grid"></div>
+      <div class="nav-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#eff6ff;border:1.5px solid #1a56db"></div> Sudah dijawab</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#fff;border:1.5px solid #e2e8f0"></div> Belum dijawab</div>
+      </div>
+    </div>
+    <div class="question-area" id="question-area"></div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 4: RESULT ══ -->
+<div class="screen" id="screen-result">
+  <div class="result-card" id="result-card"></div>
+</div>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loading" style="display:none">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">AI sedang menyiapkan soal<span class="loading-dots"></span></div>
+</div>
+
+<script>
+// Contoh soal statis untuk setiap kategori
+const exampleQuestions = {
+  Structure: [
+    {
+      id: 1,
+      category: "TOEFL Structure",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Subject-Verb Agreement",
+      text: "The team of researchers ___ working on a new project to combat climate change.",
+      options: {
+        A: "is",
+        B: "are",
+        C: "was",
+        D: "were"
+      },
+      answer: "A",
+      explanation: "Kata 'team' adalah subjek tunggal, sehingga memerlukan kata kerja tunggal 'is'. Meskipun 'team' terdiri dari banyak orang, dalam konteks ini, 'team' dianggap sebagai satu kesatuan."
+    },
+    {
+      id: 2,
+      category: "TOEFL Structure",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Verb Tense",
+      text: "She ___ to the store every Saturday morning.",
+      options: {
+        A: "go",
+        B: "goes",
+        C: "gone",
+        D: "going"
+      },
+      answer: "B",
+      explanation: "Kalimat ini menggunakan Simple Present Tense untuk kegiatan rutin. Subjek 'she' memerlukan kata kerja dengan akhiran '-s', sehingga jawaban yang benar adalah 'goes'."
+    },
+    {
+      id: 3,
+      category: "TOEFL Structure",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Relative Clauses",
+      text: "The book ___ I borrowed from the library was very interesting.",
+      options: {
+        A: "who",
+        B: "whom",
+        C: "which",
+        D: "whose"
+      },
+      answer: "C",
+      explanation: "Kata 'book' adalah benda, sehingga memerlukan relative pronoun 'which' untuk merujuk pada benda."
+    },
+    {
+      id: 4,
+      category: "TOEFL Structure",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Parallel Structure",
+      text: "She enjoys hiking, swimming, and ___ in her free time.",
+      options: {
+        A: "to read",
+        B: "reading",
+        C: "reads",
+        D: "read"
+      },
+      answer: "B",
+      explanation: "Kalimat ini memerlukan struktur paralel. Kata kerja sebelumnya ('hiking', 'swimming') menggunakan bentuk '-ing', sehingga jawaban yang benar adalah 'reading'."
+    },
+    {
+      id: 5,
+      category: "TOEFL Structure",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Articles",
+      text: "I saw ___ elephant at the zoo yesterday.",
+      options: {
+        A: "a",
+        B: "an",
+        C: "the",
+        D: "—"
+      },
+      answer: "B",
+      explanation: "Kata 'elephant' dimulai dengan vokal, sehingga memerlukan artikel 'an'."
+    },
+    {
+      id: 6,
+      category: "TOEFL Structure",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Conditionals",
+      text: "If I ___ you, I would apologize for what happened.",
+      options: {
+        A: "am",
+        B: "was",
+        C: "were",
+        D: "be"
+      },
+      answer: "C",
+      explanation: "Kalimat ini adalah conditional sentence tipe 2, yang menggunakan 'were' untuk semua subjek, termasuk 'I'."
+    },
+    {
+      id: 7,
+      category: "TOEFL Structure",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Passive Voice",
+      text: "The new bridge ___ next year.",
+      options: {
+        A: "will build",
+        B: "will be built",
+        C: "builds",
+        D: "is building"
+      },
+      answer: "B",
+      explanation: "Kalimat ini memerlukan bentuk pasif dari Future Tense. Struktur yang benar adalah 'will be + past participle'."
+    },
+    {
+      id: 8,
+      category: "TOEFL Structure",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Prepositions",
+      text: "She is afraid ___ spiders.",
+      options: {
+        A: "with",
+        B: "of",
+        C: "by",
+        D: "at"
+      },
+      answer: "B",
+      explanation: "Kata kerja 'afraid' diikuti oleh preposisi 'of'."
+    },
+    {
+      id: 9,
+      category: "TOEFL Structure",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Gerunds vs. Infinitives",
+      text: "She avoided ___ to the party because she was busy.",
+      options: {
+        A: "to go",
+        B: "go",
+        C: "going",
+        D: "gone"
+      },
+      answer: "C",
+      explanation: "Kata kerja 'avoid' diikuti oleh gerund (bentuk '-ing')."
+    },
+    {
+      id: 10,
+      category: "TOEFL Structure",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Comparatives",
+      text: "This book is ___ than the one I read last week.",
+      options: {
+        A: "interesting",
+        B: "more interesting",
+        C: "most interesting",
+        D: "as interesting"
+      },
+      answer: "B",
+      explanation: "Kalimat ini membandingkan dua benda, sehingga memerlukan bentuk komparatif 'more interesting'."
+    },
+    {
+      id: 11,
+      category: "TOEFL Structure",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Pronouns",
+      text: "John gave the book to ___.",
+      options: {
+        A: "she",
+        B: "her",
+        C: "hers",
+        D: "herself"
+      },
+      answer: "B",
+      explanation: "Kata 'her' adalah object pronoun yang benar untuk menerima tindakan dari kata kerja 'gave'."
+    },
+    {
+      id: 12,
+      category: "TOEFL Structure",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Conjunctions",
+      text: "___ the rain, we decided to go for a walk.",
+      options: {
+        A: "Because of",
+        B: "Despite",
+        C: "Although",
+        D: "Since"
+      },
+      answer: "B",
+      explanation: "'Despite' adalah conjunction yang benar untuk menunjukkan kontras dengan klausa berikutnya."
+    },
+    {
+      id: 13,
+      category: "TOEFL Structure",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Adverbs",
+      text: "She speaks English ___.",
+      options: {
+        A: "fluent",
+        B: "fluently",
+        C: "fluency",
+        D: "more fluent"
+      },
+      answer: "B",
+      explanation: "Kata 'fluently' adalah adverb yang benar untuk mendeskripsikan kata kerja 'speaks'."
+    },
+    {
+      id: 14,
+      category: "TOEFL Structure",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Countable vs. Uncountable Nouns",
+      text: "I need ___ information about the course.",
+      options: {
+        A: "a",
+        B: "an",
+        C: "some",
+        D: "many"
+      },
+      answer: "C",
+      explanation: "'Information' adalah uncountable noun, sehingga memerlukan 'some' dan bukan artikel atau 'many'."
+    },
+    {
+      id: 15,
+      category: "TOEFL Structure",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Reported Speech",
+      text: "He said that he ___ the movie the night before.",
+      options: {
+        A: "saw",
+        B: "has seen",
+        C: "had seen",
+        D: "sees"
+      },
+      answer: "C",
+      explanation: "Dalam reported speech, tense berubah ke past perfect ('had seen') ketika tindakan terjadi sebelum waktu berbicara di masa lalu."
+    }
+  ],
+  Written: [
+    {
+      id: 1,
+      category: "TOEFL Written Expression",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Parallel Structure",
+      text: "The committee discussed [A:the budget], [B:scheduled] the meeting, and [C:they reviewed] the proposals [D:from last month].",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "C",
+      explanation: "Kalimat ini memerlukan struktur paralel. Bagian A dan B menggunakan bentuk kata benda dan kata kerja past tense ('discussed' dan 'scheduled'). Bagian C harus mengikuti pola yang sama dengan menggunakan 'reviewed' tanpa subjek 'they'."
+    },
+    {
+      id: 2,
+      category: "TOEFL Written Expression",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Subject-Verb Agreement",
+      text: "Neither the teacher nor the students [A:was] prepared for [B:the] sudden change in [C:the] schedule, which caused [D:confusion].",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "A",
+      explanation: "Ketika menggunakan 'neither...nor', kata kerja harus mengikuti subjek yang lebih dekat, yaitu 'students' yang jamak. Oleh karena itu, kata kerja yang benar adalah 'were', bukan 'was'."
+    },
+    {
+      id: 3,
+      category: "TOEFL Written Expression",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Pronoun Reference",
+      text: "When [A:one] travels abroad, [B:you] should always carry [C:your] passport and other identification [D:documents].",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "B",
+      explanation: "Pronoun harus konsisten. Jika menggunakan 'one' sebagai subjek, maka harus menggunakan 'one's' sebagai possessive pronoun, bukan 'you' atau 'your'."
+    },
+    {
+      id: 4,
+      category: "TOEFL Written Expression",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Verb Tense",
+      text: "By the time we [A:arrived] at the station, the train [B:has] already [C:left], so we [D:had] to wait for the next one.",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "B",
+      explanation: "Kalimat ini memerlukan Past Perfect Tense ('had left') untuk menunjukkan bahwa kereta telah berangkat sebelum kita tiba."
+    },
+    {
+      id: 5,
+      category: "TOEFL Written Expression",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Articles",
+      text: "She wants to become [A:a] engineer when she [B:grows] up, just like [C:her] father, who is [D:an] engineer too.",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "D",
+      explanation: "Kata 'engineer' dimulai dengan vokal, sehingga memerlukan artikel 'an'."
+    },
+    {
+      id: 6,
+      category: "TOEFL Written Expression",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Word Form",
+      text: "His [A:decide] to move abroad was influenced by [B:several] factors, including [C:the] desire for [D:a] better job opportunity.",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "A",
+      explanation: "Kata yang benar adalah 'decision' (bentuk noun), bukan 'decide' (bentuk verb)."
+    },
+    {
+      id: 7,
+      category: "TOEFL Written Expression",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Prepositions",
+      text: "She is very good [A:at] playing the piano, but she is not interested [B:in] joining the school [C:band] because she dislikes [D:to] perform in public.",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "D",
+      explanation: "Kata kerja 'dislikes' diikuti oleh gerund ('performing'), bukan infinitive ('to perform')."
+    },
+    {
+      id: 8,
+      category: "TOEFL Written Expression",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Comparatives",
+      text: "This is [A:the most] difficult exam [B:that] I have ever taken; it is [C:more] difficult than [D:the] one last semester.",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "A",
+      explanation: "Kalimat ini membandingkan ujian ini dengan ujian lainnya, sehingga seharusnya menggunakan komparatif ('more difficult'), bukan superlative ('the most difficult')."
+    },
+    {
+      id: 9,
+      category: "TOEFL Written Expression",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Redundancy",
+      text: "The reason [A:why] she left the company was [B:because] she felt that her skills were not [C:being] fully [D:utilized].",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "B",
+      explanation: "'The reason why' dan 'because' adalah redundan. Salah satu dari keduanya harus dihapus."
+    },
+    {
+      id: 10,
+      category: "TOEFL Written Expression",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Conjunctions",
+      text: "[A:Although] he was tired, but he [B:continued] to work [C:on] his project [D:until] midnight.",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "A",
+      explanation: "'Although' dan 'but' tidak dapat digunakan bersama-sama dalam satu kalimat. Pilih salah satu."
+    },
+    {
+      id: 11,
+      category: "TOEFL Written Expression",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Countable vs. Uncountable Nouns",
+      text: "He gave me [A:a lot of] advices about [B:how] to improve my [C:English] skills, but I found [D:them] not very helpful.",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "A",
+      explanation: "'Advice' adalah uncountable noun, sehingga tidak dapat digunakan dengan 'a lot of'. Gunakan 'a lot of advice' atau 'many pieces of advice'."
+    },
+    {
+      id: 12,
+      category: "TOEFL Written Expression",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Modals",
+      text: "You [A:should] to inform me earlier if you [B:were] going to be late; I [C:have been] waiting here for [D:over] an hour.",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "A",
+      explanation: "Modal 'should' tidak diikuti oleh 'to'. Gunakan 'should have informed'."
+    },
+    {
+      id: 13,
+      category: "TOEFL Written Expression",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Adjectives vs. Adverbs",
+      text: "She performed [A:amazing] well in the competition, and her [B:performance] was [C:extremely] impressive; she danced [D:graceful].",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "D",
+      explanation: "'Graceful' adalah adjective, tetapi yang diperlukan adalah adverb 'gracefully' untuk mendeskripsikan kata kerja 'danced'."
+    },
+    {
+      id: 14,
+      category: "TOEFL Written Expression",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Pronoun Agreement",
+      text: "Each of the students [A:have] to submit [B:their] assignment by Friday; [C:the] teacher will not accept [D:late] submissions.",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "A",
+      explanation: "'Each' adalah singular, sehingga memerlukan kata kerja singular 'has', bukan 'have'."
+    },
+    {
+      id: 15,
+      category: "TOEFL Written Expression",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Word Order",
+      text: "Never [A:I have] seen such a beautiful sunset [B:before]; the colors were [C:absolutely] stunning and [D:mesmerizing].",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "A",
+      explanation: "Kata 'never' harus diikuti oleh auxiliary verb sebelum subjek. Kalimat yang benar adalah 'Never have I seen...'."
+    }
+  ],
+  Reading: [
+    {
+      id: 1,
+      category: "IELTS Reading",
+      difficulty: "Medium",
+      passage: "The Amazon rainforest, often referred to as the 'lungs of the Earth', produces more than 20% of the world's oxygen. It is home to a vast array of plant and animal species, many of which are not found anywhere else on the planet. Deforestation poses a significant threat to this vital ecosystem, leading to loss of biodiversity and contributing to climate change.",
+      grammar_rule: "",
+      text: "What is the main idea of the passage?",
+      options: {
+        A: "The Amazon rainforest is the only source of oxygen on Earth.",
+        B: "Deforestation in the Amazon rainforest leads to loss of biodiversity and contributes to climate change.",
+        C: "The Amazon rainforest is home to all plant and animal species on Earth.",
+        D: "The Amazon rainforest produces 100% of the world's oxygen."
+      },
+      answer: "B",
+      explanation: "Passage ini menjelaskan pentingnya hutan Amazon sebagai penghasil oksigen dan rumah bagi berbagai spesies. Ancaman utama yang disebutkan adalah deforestasi, yang menyebabkan hilangnya keanekaragaman hayati dan berkontribusi pada perubahan iklim."
+    },
+    {
+      id: 2,
+      category: "IELTS Reading",
+      difficulty: "Hard",
+      passage: "Artificial Intelligence (AI) is transforming various industries by automating complex processes and providing insights through data analysis. In healthcare, AI is used for diagnosing diseases, personalizing treatment plans, and even assisting in surgeries. Despite its benefits, concerns about job displacement and ethical considerations remain significant challenges.",
+      grammar_rule: "",
+      text: "What is one concern related to AI mentioned in the passage?",
+      options: {
+        A: "AI cannot be used in healthcare.",
+        B: "Job displacement and ethical considerations.",
+        C: "AI is too expensive to implement.",
+        D: "AI can only be used for diagnosing diseases."
+      },
+      answer: "B",
+      explanation: "Passage ini menyebutkan bahwa meskipun AI memiliki banyak manfaat, kekhawatiran tentang penggantian pekerjaan dan pertimbangan etis tetap menjadi tantangan yang signifikan."
+    },
+    {
+      id: 3,
+      category: "IELTS Reading",
+      difficulty: "Medium",
+      passage: "The Great Barrier Reef, located off the coast of Australia, is the world's largest coral reef system. It is composed of over 2,900 individual reefs and 900 islands stretching over 2,300 kilometers. Climate change, pollution, and overfishing are among the major threats to this delicate ecosystem, causing coral bleaching and loss of marine life.",
+      grammar_rule: "",
+      text: "What are the major threats to the Great Barrier Reef mentioned in the passage?",
+      options: {
+        A: "Tourism and shipping",
+        B: "Climate change, pollution, and overfishing",
+        C: "Volcanic eruptions and earthquakes",
+        D: "Lack of government funding"
+      },
+      answer: "B",
+      explanation: "Passage ini menyebutkan bahwa perubahan iklim, polusi, dan penangkapan ikan berlebihan adalah ancaman utama terhadap Great Barrier Reef."
+    },
+    {
+      id: 4,
+      category: "IELTS Reading",
+      difficulty: "Hard",
+      passage: "Renewable energy sources, such as solar and wind power, are becoming increasingly important as the world seeks to reduce its dependence on fossil fuels. These sources of energy are sustainable and have a lower impact on the environment compared to traditional energy sources. However, the transition to renewable energy requires significant investment in infrastructure and technology.",
+      grammar_rule: "",
+      text: "Why is the transition to renewable energy challenging according to the passage?",
+      options: {
+        A: "Renewable energy is not sustainable.",
+        B: "It requires significant investment in infrastructure and technology.",
+        C: "Fossil fuels are more efficient.",
+        D: "Renewable energy sources are not available worldwide."
+      },
+      answer: "B",
+      explanation: "Passage ini menjelaskan bahwa transisi ke energi terbarukan memerlukan investasi yang signifikan dalam infrastruktur dan teknologi."
+    },
+    {
+      id: 5,
+      category: "IELTS Reading",
+      difficulty: "Medium",
+      passage: "The Industrial Revolution, which began in the late 18th century, marked a major turning point in history. It brought about significant changes in manufacturing, transportation, and technology, leading to urbanization and economic growth. However, it also resulted in poor working conditions and environmental pollution, which had long-lasting effects on society.",
+      grammar_rule: "",
+      text: "What were some negative effects of the Industrial Revolution mentioned in the passage?",
+      options: {
+        A: "Increased agricultural production",
+        B: "Poor working conditions and environmental pollution",
+        C: "Decline in urbanization",
+        D: "Reduction in economic growth"
+      },
+      answer: "B",
+      explanation: "Passage ini menyebutkan bahwa Revolusi Industri menyebabkan kondisi kerja yang buruk dan polusi lingkungan."
+    },
+    {
+      id: 6,
+      category: "IELTS Reading",
+      difficulty: "Hard",
+      passage: "The human brain is a complex organ that controls thought, memory, emotion, touch, motor skills, vision, breathing, temperature, and every process that regulates our body. It is composed of billions of neurons that communicate through electrical and chemical signals. Advances in neuroscience have allowed researchers to better understand how the brain functions and how it can be affected by diseases and injuries.",
+      grammar_rule: "",
+      text: "What is the main function of the human brain according to the passage?",
+      options: {
+        A: "To control physical appearance",
+        B: "To regulate all processes in the body",
+        C: "To produce chemical signals only",
+        D: "To store memories exclusively"
+      },
+      answer: "B",
+      explanation: "Passage ini menjelaskan bahwa otak manusia mengatur semua proses dalam tubuh, termasuk pemikiran, memori, emosi, dan banyak lagi."
+    },
+    {
+      id: 7,
+      category: "IELTS Reading",
+      difficulty: "Medium",
+      passage: "The Internet has revolutionized the way people communicate, access information, and conduct business. It has connected people from all over the world, enabling instant communication through email, social media, and video calls. However, the Internet has also raised concerns about privacy, cybersecurity, and the spread of misinformation.",
+      grammar_rule: "",
+      text: "What are some concerns related to the Internet mentioned in the passage?",
+      options: {
+        A: "Slow communication and limited access to information",
+        B: "Privacy, cybersecurity, and the spread of misinformation",
+        C: "High costs and lack of global connectivity",
+        D: "Difficulty in using social media"
+      },
+      answer: "B",
+      explanation: "Passage ini menyebutkan kekhawatiran tentang privasi, keamanan siber, dan penyebaran misinformasi sebagai dampak negatif dari Internet."
+    },
+    {
+      id: 8,
+      category: "IELTS Reading",
+      difficulty: "Hard",
+      passage: "The concept of sustainability has gained significant attention in recent years as people become more aware of the environmental impact of human activities. Sustainable practices aim to meet the needs of the present without compromising the ability of future generations to meet their own needs. This includes efforts to reduce waste, conserve natural resources, and promote renewable energy sources.",
+      grammar_rule: "",
+      text: "What is the goal of sustainable practices according to the passage?",
+      options: {
+        A: "To increase waste production",
+        B: "To meet the needs of the present without compromising future generations",
+        C: "To use all natural resources immediately",
+        D: "To focus solely on economic growth"
+      },
+      answer: "B",
+      explanation: "Passage ini menjelaskan bahwa praktik berkelanjutan bertujuan untuk memenuhi kebutuhan saat ini tanpa mengorbankan kemampuan generasi mendatang untuk memenuhi kebutuhan mereka."
+    },
+    {
+      id: 9,
+      category: "IELTS Reading",
+      difficulty: "Medium",
+      passage: "The process of photosynthesis allows plants to convert sunlight into chemical energy, which they use to fuel their growth and development. During photosynthesis, plants absorb carbon dioxide from the air and release oxygen as a byproduct. This process is essential for maintaining the balance of oxygen and carbon dioxide in the Earth's atmosphere.",
+      grammar_rule: "",
+      text: "What is released as a byproduct during photosynthesis?",
+      options: {
+        A: "Carbon dioxide",
+        B: "Nitrogen",
+        C: "Oxygen",
+        D: "Water vapor"
+      },
+      answer: "C",
+      explanation: "Passage ini menjelaskan bahwa selama fotosintesis, tumbuhan menyerap karbon dioksida dan melepaskan oksigen sebagai hasil sampingan."
+    },
+    {
+      id: 10,
+      category: "IELTS Reading",
+      difficulty: "Hard",
+      passage: "The study of linguistics involves analyzing the structure, meaning, and context of language. Linguists examine how languages evolve over time, how they are acquired by children, and how they vary across different cultures and regions. This field of study helps us understand the complexities of human communication and the diversity of languages spoken around the world.",
+      grammar_rule: "",
+      text: "What do linguists study according to the passage?",
+      options: {
+        A: "Only the structure of language",
+        B: "The structure, meaning, and context of language",
+        C: "How to teach languages to adults",
+        D: "The economic impact of languages"
+      },
+      answer: "B",
+      explanation: "Passage ini menjelaskan bahwa linguistik melibatkan analisis struktur, makna, dan konteks bahasa."
+    },
+    {
+      id: 11,
+      category: "IELTS Reading",
+      difficulty: "Medium",
+      passage: "The ancient Egyptians developed a complex civilization that made significant contributions to art, architecture, and science. They built monumental structures such as the pyramids, which still stand today as a testament to their engineering skills. The Egyptians also made advancements in medicine, mathematics, and astronomy, many of which influenced later cultures.",
+      grammar_rule: "",
+      text: "What were some contributions of the ancient Egyptians mentioned in the passage?",
+      options: {
+        A: "Development of modern technology",
+        B: "Advancements in art, architecture, medicine, mathematics, and astronomy",
+        C: "Invention of the wheel",
+        D: "Creation of the first written language"
+      },
+      answer: "B",
+      explanation: "Passage ini menyebutkan bahwa Mesir kuno membuat kontribusi signifikan dalam seni, arsitektur, pengobatan, matematika, dan astronomi."
+    },
+    {
+      id: 12,
+      category: "IELTS Reading",
+      difficulty: "Hard",
+      passage: "The process of globalization has led to increased interconnectedness among countries through trade, travel, and communication. While globalization has brought economic growth and cultural exchange, it has also resulted in challenges such as inequality, exploitation of labor, and loss of cultural identity in some regions.",
+      grammar_rule: "",
+      text: "What are some challenges of globalization mentioned in the passage?",
+      options: {
+        A: "Increased trade and travel",
+        B: "Inequality, exploitation of labor, and loss of cultural identity",
+        C: "Economic decline and reduced communication",
+        D: "Lack of technological advancements"
+      },
+      answer: "B",
+      explanation: "Passage ini menjelaskan bahwa globalisasi telah menyebabkan tantangan seperti ketimpangan, eksploitasi tenaga kerja, dan hilangnya identitas budaya."
+    },
+    {
+      id: 13,
+      category: "IELTS Reading",
+      difficulty: "Medium",
+      passage: "The invention of the printing press by Johannes Gutenberg in the 15th century revolutionized the spread of information and knowledge. It made books more affordable and accessible, leading to an increase in literacy rates and the dissemination of ideas. The printing press played a crucial role in the Renaissance, the Reformation, and the scientific revolution.",
+      grammar_rule: "",
+      text: "What was one impact of the printing press according to the passage?",
+      options: {
+        A: "Decrease in literacy rates",
+        B: "Increase in the cost of books",
+        C: "Increase in literacy rates and dissemination of ideas",
+        D: "Reduction in the spread of information"
+      },
+      answer: "C",
+      explanation: "Passage ini menjelaskan bahwa mesin cetak menyebabkan peningkatan tingkat melek huruf dan penyebaran ide."
+    },
+    {
+      id: 14,
+      category: "IELTS Reading",
+      difficulty: "Hard",
+      passage: "The theory of evolution, proposed by Charles Darwin, explains how species change over time through the process of natural selection. According to this theory, individuals with traits that are advantageous for their environment are more likely to survive and reproduce, passing those traits on to future generations. This process leads to the diversity of life on Earth.",
+      grammar_rule: "",
+      text: "What is the process that leads to the diversity of life on Earth according to the passage?",
+      options: {
+        A: "Artificial selection",
+        B: "Natural selection",
+        C: "Genetic engineering",
+        D: "Cloning"
+      },
+      answer: "B",
+      explanation: "Passage ini menjelaskan bahwa seleksi alam adalah proses yang menyebabkan keanekaragaman kehidupan di Bumi."
+    },
+    {
+      id: 15,
+      category: "IELTS Reading",
+      difficulty: "Medium",
+      passage: "The United Nations (UN) was established in 1945 with the aim of promoting international cooperation and preventing future conflicts. It provides a platform for dialogue among nations and addresses global issues such as peace and security, human rights, and sustainable development. The UN plays a vital role in maintaining peace and fostering collaboration among countries.",
+      grammar_rule: "",
+      text: "What is one aim of the United Nations according to the passage?",
+      options: {
+        A: "To promote conflict among nations",
+        B: "To prevent future conflicts and promote international cooperation",
+        C: "To reduce the number of member countries",
+        D: "To focus solely on economic development"
+      },
+      answer: "B",
+      explanation: "Passage ini menjelaskan bahwa PBB didirikan dengan tujuan mencegah konflik di masa depan dan mempromosikan kerja sama internasional."
+    }
+  ],
+  Grammar: [
+    {
+      id: 1,
+      category: "Cross-Exam Grammar",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Conditional Sentences",
+      text: "If I ___ more time, I would have finished the project yesterday.",
+      options: {
+        A: "have",
+        B: "had",
+        C: "had had",
+        D: "would have"
+      },
+      answer: "B",
+      explanation: "Kalimat ini adalah conditional sentence tipe 3, yang digunakan untuk situasi hipotetis di masa lalu. Struktur yang benar adalah 'If + past perfect, would/could/might + have + past participle'. Oleh karena itu, jawaban yang benar adalah 'had'."
+    },
+    {
+      id: 2,
+      category: "Cross-Exam Grammar",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Articles",
+      text: "She wants to be ___ astronaut when she grows up.",
+      options: {
+        A: "a",
+        B: "an",
+        C: "the",
+        D: "—"
+      },
+      answer: "B",
+      explanation: "Kata 'astronaut' dimulai dengan vokal, sehingga memerlukan artikel 'an' sebelum kata benda tunggal yang dapat dihitung."
+    },
+    {
+      id: 3,
+      category: "Cross-Exam Grammar",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Passive Voice",
+      text: "The new policy ___ by the board of directors last week.",
+      options: {
+        A: "was approved",
+        B: "approved",
+        C: "approves",
+        D: "is approving"
+      },
+      answer: "A",
+      explanation: "Kalimat ini memerlukan bentuk pasif dari Simple Past Tense. Struktur pasif yang benar adalah 'was/were + past participle'."
+    },
+    {
+      id: 4,
+      category: "Cross-Exam Grammar",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Relative Clauses",
+      text: "The man ___ is standing by the door is my uncle.",
+      options: {
+        A: "who",
+        B: "whom",
+        C: "which",
+        D: "whose"
+      },
+      answer: "A",
+      explanation: "Kata 'who' adalah relative pronoun yang benar untuk merujuk pada orang."
+    },
+    {
+      id: 5,
+      category: "Cross-Exam Grammar",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Prepositions",
+      text: "She is afraid ___ spiders.",
+      options: {
+        A: "with",
+        B: "of",
+        C: "by",
+        D: "at"
+      },
+      answer: "B",
+      explanation: "Kata kerja 'afraid' diikuti oleh preposisi 'of'."
+    },
+    {
+      id: 6,
+      category: "Cross-Exam Grammar",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Gerunds vs. Infinitives",
+      text: "She avoided ___ to the party because she was busy.",
+      options: {
+        A: "to go",
+        B: "go",
+        C: "going",
+        D: "gone"
+      },
+      answer: "C",
+      explanation: "Kata kerja 'avoid' diikuti oleh gerund (bentuk '-ing')."
+    },
+    {
+      id: 7,
+      category: "Cross-Exam Grammar",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Comparatives",
+      text: "This book is ___ than the one I read last week.",
+      options: {
+        A: "interesting",
+        B: "more interesting",
+        C: "most interesting",
+        D: "as interesting"
+      },
+      answer: "B",
+      explanation: "Kalimat ini membandingkan dua benda, sehingga memerlukan bentuk komparatif 'more interesting'."
+    },
+    {
+      id: 8,
+      category: "Cross-Exam Grammar",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Pronouns",
+      text: "John gave the book to ___.",
+      options: {
+        A: "she",
+        B: "her",
+        C: "hers",
+        D: "herself"
+      },
+      answer: "B",
+      explanation: "Kata 'her' adalah object pronoun yang benar untuk menerima tindakan dari kata kerja 'gave'."
+    },
+    {
+      id: 9,
+      category: "Cross-Exam Grammar",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Conjunctions",
+      text: "___ the rain, we decided to go for a walk.",
+      options: {
+        A: "Because of",
+        B: "Despite",
+        C: "Although",
+        D: "Since"
+      },
+      answer: "B",
+      explanation: "'Despite' adalah conjunction yang benar untuk menunjukkan kontras dengan klausa berikutnya."
+    },
+    {
+      id: 10,
+      category: "Cross-Exam Grammar",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Adverbs",
+      text: "She speaks English ___.",
+      options: {
+        A: "fluent",
+        B: "fluently",
+        C: "fluency",
+        D: "more fluent"
+      },
+      answer: "B",
+      explanation: "Kata 'fluently' adalah adverb yang benar untuk mendeskripsikan kata kerja 'speaks'."
+    },
+    {
+      id: 11,
+      category: "Cross-Exam Grammar",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Countable vs. Uncountable Nouns",
+      text: "I need ___ information about the course.",
+      options: {
+        A: "a",
+        B: "an",
+        C: "some",
+        D: "many"
+      },
+      answer: "C",
+      explanation: "'Information' adalah uncountable noun, sehingga memerlukan 'some' dan bukan artikel atau 'many'."
+    },
+    {
+      id: 12,
+      category: "Cross-Exam Grammar",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Reported Speech",
+      text: "He said that he ___ the movie the night before.",
+      options: {
+        A: "saw",
+        B: "has seen",
+        C: "had seen",
+        D: "sees"
+      },
+      answer: "C",
+      explanation: "Dalam reported speech, tense berubah ke past perfect ('had seen') ketika tindakan terjadi sebelum waktu berbicara di masa lalu."
+    },
+    {
+      id: 13,
+      category: "Cross-Exam Grammar",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Parallel Structure",
+      text: "She enjoys hiking, swimming, and ___ in her free time.",
+      options: {
+        A: "to read",
+        B: "reading",
+        C: "reads",
+        D: "read"
+      },
+      answer: "B",
+      explanation: "Kalimat ini memerlukan struktur paralel. Kata kerja sebelumnya ('hiking', 'swimming') menggunakan bentuk '-ing', sehingga jawaban yang benar adalah 'reading'."
+    },
+    {
+      id: 14,
+      category: "Cross-Exam Grammar",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Verb Tense",
+      text: "They ___ in this city for ten years before moving to the countryside.",
+      options: {
+        A: "lived",
+        B: "have lived",
+        C: "had lived",
+        D: "live"
+      },
+      answer: "C",
+      explanation: "Kalimat ini memerlukan Past Perfect Tense ('had lived') untuk menunjukkan bahwa mereka telah tinggal di kota selama sepuluh tahun sebelum pindah."
+    },
+    {
+      id: 15,
+      category: "Cross-Exam Grammar",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Subject-Verb Agreement",
+      text: "Neither the teacher nor the students ___ prepared for the test.",
+      options: {
+        A: "is",
+        B: "are",
+        C: "was",
+        D: "were"
+      },
+      answer: "B",
+      explanation: "Ketika menggunakan 'neither...nor', kata kerja harus mengikuti subjek yang lebih dekat, yaitu 'students' yang jamak. Oleh karena itu, kata kerja yang benar adalah 'are'."
+    }
+  ],
+  IELTS: [
+    {
+      id: 1,
+      category: "IELTS Vocabulary",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "",
+      text: "Which word is a synonym for 'ubiquitous'?",
+      options: {
+        A: "Rare",
+        B: "Common",
+        C: "Unique",
+        D: "Omnipresent"
+      },
+      answer: "D",
+      explanation: "'Ubiquitous' berarti ada di mana-mana atau sangat umum. Sinonim yang paling tepat adalah 'omnipresent', yang juga berarti ada di mana-mana."
+    },
+    {
+      id: 2,
+      category: "IELTS Vocabulary",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "",
+      text: "The scientist's ___ approach to the problem led to a groundbreaking discovery.",
+      options: {
+        A: "innovative",
+        B: "traditional",
+        C: "conventional",
+        D: "ordinary"
+      },
+      answer: "A",
+      explanation: "'Innovative' berarti memperkenalkan ide atau metode baru. Dalam konteks ini, pendekatan yang inovatif mengarah pada penemuan yang revolusioner."
+    },
+    {
+      id: 3,
+      category: "IELTS Vocabulary",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "",
+      text: "The ___ of the new policy was immediately apparent to everyone in the company.",
+      options: {
+        A: "impact",
+        B: "affect",
+        C: "effect",
+        D: "influence"
+      },
+      answer: "A",
+      explanation: "'Impact' adalah kata benda yang berarti efek atau pengaruh yang kuat. Dalam konteks ini, 'impact' adalah pilihan yang paling tepat."
+    },
+    {
+      id: 4,
+      category: "IELTS Vocabulary",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "",
+      text: "His ___ to detail ensured that the project was completed without any errors.",
+      options: {
+        A: "attention",
+        B: "intention",
+        C: "retention",
+        D: "extension"
+      },
+      answer: "A",
+      explanation: "'Attention to detail' adalah frasa yang benar untuk menggambarkan seseorang yang teliti."
+    },
+    {
+      id: 5,
+      category: "IELTS Vocabulary",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "",
+      text: "The ___ between the two countries has led to increased trade and cultural exchange.",
+      options: {
+        A: "diplomacy",
+        B: "diplomat",
+        C: "diplomatic",
+        D: "diplomatically"
+      },
+      answer: "A",
+      explanation: "'Diplomacy' adalah kata benda yang berarti hubungan atau negosiasi antara negara-negara."
+    },
+    {
+      id: 6,
+      category: "IELTS Vocabulary",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "",
+      text: "The ___ of the ancient manuscript provided valuable insights into the culture of the time.",
+      options: {
+        A: "discovery",
+        B: "invention",
+        C: "creation",
+        D: "production"
+      },
+      answer: "A",
+      explanation: "'Discovery' berarti menemukan sesuatu yang sudah ada sebelumnya, yang sesuai dengan konteks penemuan manuskrip kuno."
+    },
+    {
+      id: 7,
+      category: "IELTS Vocabulary",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "",
+      text: "The ___ of the new law was met with widespread protest from the public.",
+      options: {
+        A: "enactment",
+        B: "enforcement",
+        C: "establishment",
+        D: "engagement"
+      },
+      answer: "A",
+      explanation: "'Enactment' berarti proses pengesahan atau penetapan hukum."
+    },
+    {
+      id: 8,
+      category: "IELTS Vocabulary",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "",
+      text: "Her ___ in the field of medicine has earned her numerous awards and recognitions.",
+      options: {
+        A: "achievement",
+        B: "accomplishment",
+        C: "attainment",
+        D: "acquisition"
+      },
+      answer: "A",
+      explanation: "'Achievement' adalah kata yang paling umum digunakan untuk menggambarkan pencapaian atau kesuksesan dalam suatu bidang."
+    },
+    {
+      id: 9,
+      category: "IELTS Vocabulary",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "",
+      text: "The ___ of the old building revealed many historical artifacts.",
+      options: {
+        A: "renovation",
+        B: "demolition",
+        C: "construction",
+        D: "excavation"
+      },
+      answer: "D",
+      explanation: "'Excavation' berarti penggalian, yang sesuai dengan konteks penemuan artefak sejarah."
+    },
+    {
+      id: 10,
+      category: "IELTS Vocabulary",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "",
+      text: "The ___ of the company's profits can be attributed to its innovative marketing strategies.",
+      options: {
+        A: "increase",
+        B: "decrease",
+        C: "stability",
+        D: "fluctuation"
+      },
+      answer: "A",
+      explanation: "'Increase' berarti kenaikan, yang sesuai dengan konteks peningkatan laba perusahaan."
+    },
+    {
+      id: 11,
+      category: "IELTS Vocabulary",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "",
+      text: "The ___ of the new technology has revolutionized the way we communicate.",
+      options: {
+        A: "adoption",
+        B: "adaptation",
+        C: "adeptness",
+        D: "addiction"
+      },
+      answer: "A",
+      explanation: "'Adoption' berarti penerapan atau penggunaan sesuatu yang baru, yang sesuai dengan konteks teknologi baru."
+    },
+    {
+      id: 12,
+      category: "IELTS Vocabulary",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "",
+      text: "His ___ to the team was invaluable during the difficult project.",
+      options: {
+        A: "contribution",
+        B: "submission",
+        C: "proposition",
+        D: "position"
+      },
+      answer: "A",
+      explanation: "'Contribution' berarti sumbangan atau bantuan, yang sesuai dengan konteks ini."
+    },
+    {
+      id: 13,
+      category: "IELTS Vocabulary",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "",
+      text: "The ___ of the ancient civilization was evident in its advanced architecture and art.",
+      options: {
+        A: "sophistication",
+        B: "simplification",
+        C: "signification",
+        D: "synchronization"
+      },
+      answer: "A",
+      explanation: "'Sophistication' berarti kecanggihan atau kemajuan, yang sesuai dengan konteks peradaban kuno yang maju."
+    },
+    {
+      id: 14,
+      category: "IELTS Vocabulary",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "",
+      text: "The ___ of the new policy was to reduce the company's carbon footprint.",
+      options: {
+        A: "aim",
+        B: "goal",
+        C: "objective",
+        D: "purpose"
+      },
+      answer: "A",
+      explanation: "'Aim' adalah kata yang paling umum digunakan untuk menggambarkan tujuan atau maksud dari suatu kebijakan."
+    },
+    {
+      id: 15,
+      category: "IELTS Vocabulary",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "",
+      text: "The ___ of the experiment was carefully documented to ensure accuracy.",
+      options: {
+        A: "procedure",
+        B: "process",
+        C: "progress",
+        D: "proposal"
+      },
+      answer: "A",
+      explanation: "'Procedure' berarti langkah-langkah atau metode yang digunakan dalam eksperimen, yang sesuai dengan konteks ini."
+    }
+  ],
+  FullMock: [
+    {
+      id: 1,
+      category: "TOEFL Structure",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Passive Voice",
+      text: "The new policy ___ by the board of directors last week.",
+      options: {
+        A: "was approved",
+        B: "approved",
+        C: "approves",
+        D: "is approving"
+      },
+      answer: "A",
+      explanation: "Kalimat ini memerlukan bentuk pasif dari Simple Past Tense. Struktur pasif yang benar adalah 'was/were + past participle'."
+    },
+    {
+      id: 2,
+      category: "IELTS Reading",
+      difficulty: "Medium",
+      passage: "Renewable energy sources, such as solar and wind power, are becoming increasingly important as the world seeks to reduce its dependence on fossil fuels. These sources of energy are sustainable and have a lower impact on the environment compared to traditional energy sources.",
+      grammar_rule: "",
+      text: "Why are renewable energy sources becoming increasingly important?",
+      options: {
+        A: "They are cheaper than fossil fuels.",
+        B: "They are easier to produce.",
+        C: "The world wants to reduce dependence on fossil fuels.",
+        D: "They are only used in developed countries."
+      },
+      answer: "C",
+      explanation: "Passage ini menjelaskan bahwa sumber energi terbarukan menjadi semakin penting karena dunia berusaha mengurangi ketergantungannya pada bahan bakar fosil."
+    },
+    {
+      id: 3,
+      category: "TOEFL Written Expression",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Parallel Structure",
+      text: "The committee discussed [A:the budget], [B:scheduled] the meeting, and [C:they reviewed] the proposals [D:from last month].",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "C",
+      explanation: "Kalimat ini memerlukan struktur paralel. Bagian A dan B menggunakan bentuk kata benda dan kata kerja past tense ('discussed' dan 'scheduled'). Bagian C harus mengikuti pola yang sama dengan menggunakan 'reviewed' tanpa subjek 'they'."
+    },
+    {
+      id: 4,
+      category: "Cross-Exam Grammar",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Conditional Sentences",
+      text: "If I ___ more time, I would have finished the project yesterday.",
+      options: {
+        A: "have",
+        B: "had",
+        C: "had had",
+        D: "would have"
+      },
+      answer: "B",
+      explanation: "Kalimat ini adalah conditional sentence tipe 3, yang digunakan untuk situasi hipotetis di masa lalu. Struktur yang benar adalah 'If + past perfect, would/could/might + have + past participle'. Oleh karena itu, jawaban yang benar adalah 'had'."
+    },
+    {
+      id: 5,
+      category: "IELTS Vocabulary",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "",
+      text: "Which word is a synonym for 'ubiquitous'?",
+      options: {
+        A: "Rare",
+        B: "Common",
+        C: "Unique",
+        D: "Omnipresent"
+      },
+      answer: "D",
+      explanation: "'Ubiquitous' berarti ada di mana-mana atau sangat umum. Sinonim yang paling tepat adalah 'omnipresent', yang juga berarti ada di mana-mana."
+    },
+    {
+      id: 6,
+      category: "TOEFL Structure",
+      difficulty: "Easy",
+      passage: "",
+      grammar_rule: "Articles",
+      text: "She wants to be ___ astronaut when she grows up.",
+      options: {
+        A: "a",
+        B: "an",
+        C: "the",
+        D: "—"
+      },
+      answer: "B",
+      explanation: "Kata 'astronaut' dimulai dengan vokal, sehingga memerlukan artikel 'an' sebelum kata benda tunggal yang dapat dihitung."
+    },
+    {
+      id: 7,
+      category: "IELTS Reading",
+      difficulty: "Hard",
+      passage: "Artificial Intelligence (AI) is transforming various industries by automating complex processes and providing insights through data analysis. In healthcare, AI is used for diagnosing diseases, personalizing treatment plans, and even assisting in surgeries. Despite its benefits, concerns about job displacement and ethical considerations remain significant challenges.",
+      grammar_rule: "",
+      text: "What is one concern related to AI mentioned in the passage?",
+      options: {
+        A: "AI cannot be used in healthcare.",
+        B: "Job displacement and ethical considerations.",
+        C: "AI is too expensive to implement.",
+        D: "AI can only be used for diagnosing diseases."
+      },
+      answer: "B",
+      explanation: "Passage ini menyebutkan bahwa meskipun AI memiliki banyak manfaat, kekhawatiran tentang penggantian pekerjaan dan pertimbangan etis tetap menjadi tantangan yang signifikan."
+    },
+    {
+      id: 8,
+      category: "TOEFL Written Expression",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Subject-Verb Agreement",
+      text: "Neither the teacher nor the students [A:was] prepared for [B:the] sudden change in [C:the] schedule, which caused [D:confusion].",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "A",
+      explanation: "Ketika menggunakan 'neither...nor', kata kerja harus mengikuti subjek yang lebih dekat, yaitu 'students' yang jamak. Oleh karena itu, kata kerja yang benar adalah 'were', bukan 'was'."
+    },
+    {
+      id: 9,
+      category: "Cross-Exam Grammar",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Passive Voice",
+      text: "The new bridge ___ next year.",
+      options: {
+        A: "will build",
+        B: "will be built",
+        C: "builds",
+        D: "is building"
+      },
+      answer: "B",
+      explanation: "Kalimat ini memerlukan bentuk pasif dari Future Tense. Struktur yang benar adalah 'will be + past participle'."
+    },
+    {
+      id: 10,
+      category: "IELTS Vocabulary",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "",
+      text: "The scientist's ___ approach to the problem led to a groundbreaking discovery.",
+      options: {
+        A: "innovative",
+        B: "traditional",
+        C: "conventional",
+        D: "ordinary"
+      },
+      answer: "A",
+      explanation: "'Innovative' berarti memperkenalkan ide atau metode baru. Dalam konteks ini, pendekatan yang inovatif mengarah pada penemuan yang revolusioner."
+    },
+    {
+      id: 11,
+      category: "TOEFL Structure",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Relative Clauses",
+      text: "The book ___ I borrowed from the library was very interesting.",
+      options: {
+        A: "who",
+        B: "whom",
+        C: "which",
+        D: "whose"
+      },
+      answer: "C",
+      explanation: "Kata 'book' adalah benda, sehingga memerlukan relative pronoun 'which' untuk merujuk pada benda."
+    },
+    {
+      id: 12,
+      category: "IELTS Reading",
+      difficulty: "Medium",
+      passage: "The Great Barrier Reef, located off the coast of Australia, is the world's largest coral reef system. It is composed of over 2,900 individual reefs and 900 islands stretching over 2,300 kilometers. Climate change, pollution, and overfishing are among the major threats to this delicate ecosystem, causing coral bleaching and loss of marine life.",
+      grammar_rule: "",
+      text: "What are the major threats to the Great Barrier Reef mentioned in the passage?",
+      options: {
+        A: "Tourism and shipping",
+        B: "Climate change, pollution, and overfishing",
+        C: "Volcanic eruptions and earthquakes",
+        D: "Lack of government funding"
+      },
+      answer: "B",
+      explanation: "Passage ini menyebutkan bahwa perubahan iklim, polusi, dan penangkapan ikan berlebihan adalah ancaman utama terhadap Great Barrier Reef."
+    },
+    {
+      id: 13,
+      category: "TOEFL Written Expression",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "Pronoun Reference",
+      text: "When [A:one] travels abroad, [B:you] should always carry [C:your] passport and other identification [D:documents].",
+      options: {
+        A: "A",
+        B: "B",
+        C: "C",
+        D: "D"
+      },
+      answer: "B",
+      explanation: "Pronoun harus konsisten. Jika menggunakan 'one' sebagai subjek, maka harus menggunakan 'one's' sebagai possessive pronoun, bukan 'you' atau 'your'."
+    },
+    {
+      id: 14,
+      category: "Cross-Exam Grammar",
+      difficulty: "Medium",
+      passage: "",
+      grammar_rule: "Comparatives",
+      text: "This book is ___ than the one I read last week.",
+      options: {
+        A: "interesting",
+        B: "more interesting",
+        C: "most interesting",
+        D: "as interesting"
+      },
+      answer: "B",
+      explanation: "Kalimat ini membandingkan dua benda, sehingga memerlukan bentuk komparatif 'more interesting'."
+    },
+    {
+      id: 15,
+      category: "IELTS Vocabulary",
+      difficulty: "Hard",
+      passage: "",
+      grammar_rule: "",
+      text: "The ___ of the new policy was immediately apparent to everyone in the company.",
+      options: {
+        A: "impact",
+        B: "affect",
+        C: "effect",
+        D: "influence"
+      },
+      answer: "A",
+      explanation: "'Impact' adalah kata benda yang berarti efek atau pengaruh yang kuat. Dalam konteks ini, 'impact' adalah pilihan yang paling tepat."
+    }
+  ]
+};
+
+// Fungsi untuk merandomisasi urutan soal
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+// ═══════════════════════════
+// STATE
+// ═══════════════════════════
+let userName='', selectedMode=null, questions=[], currentQ=0, answers={};
+let timerInterval=null, timeLeft=0;
+
+// ═══════════════════════════
+// NAVIGATION
+// ═══════════════════════════
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goToMode(){
+  const v=document.getElementById('name-input').value.trim();
+  if(!v){document.getElementById('name-input').focus();return;}
+  userName=v;
+  document.getElementById('header-name').textContent=v;
+  showScreen('screen-mode');
+}
+document.getElementById('name-input').addEventListener('keydown',e=>{if(e.key==='Enter')goToMode()});
+
+function selectMode(m){
+  selectedMode=m;
+  document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('card-'+m).classList.add('selected');
+  const labels={
+    Structure:'TOEFL Structure (Part 1)',
+    Written:'TOEFL Written Expression (Part 2)',
+    Reading:'IELTS Reading',
+    Grammar:'Cross-Exam Grammar',
+    IELTS:'IELTS Vocabulary',
+    FullMock:'Full Simulation'
+  };
+  const btn=document.getElementById('btn-start');
+  btn.disabled=false;
+  btn.textContent='Mulai '+labels[m]+' →';
+}
+
+// ═══════════════════════════
+// START EXAM
+// ═══════════════════════════
+async function startExam(){
+  const count=parseInt(document.getElementById('q-count').value);
+  const difficulty=document.getElementById('q-difficulty').value;
+  const time=parseInt(document.getElementById('q-time').value);
+
+  document.getElementById('loading').style.display='flex';
+
+  try {
+    // Simulasi pemanggilan API dengan menggunakan contoh soal statis
+    setTimeout(() => {
+      // Filter soal berdasarkan tingkat kesulitan yang dipilih
+      let filteredQuestions = exampleQuestions[selectedMode];
+
+      if (difficulty !== 'mixed') {
+        const difficultyMap = {
+          easy: 'Easy',
+          medium: 'Medium',
+          hard: 'Hard'
+        };
+        filteredQuestions = filteredQuestions.filter(q => q.difficulty === difficultyMap[difficulty]);
+      }
+
+      // Ambil jumlah soal yang diminta dan randomisasi urutannya
+      questions = shuffleArray(filteredQuestions).slice(0, count);
+      currentQ = 0;
+      answers = {};
+      document.getElementById('loading').style.display = 'none';
+      setupExam(time);
+    }, 1000);
+  } catch(err) {
+    document.getElementById('loading').style.display = 'none';
+    alert('Gagal memuat soal. Pastikan koneksi internet tersedia dan coba lagi.\n' + err.message);
+  }
+}
+
+// ═══════════════════════════
+// SETUP EXAM
+// ═══════════════════════════
+function setupExam(time){
+  const modeLabels={Structure:'TOEFL Structure',Written:'Written Expression',Reading:'IELTS Reading',Grammar:'Cross Grammar',IELTS:'IELTS Vocab',FullMock:'Full Mock'};
+  document.getElementById('exam-mode-tag').textContent=modeLabels[selectedMode];
+  document.getElementById('exam-name-tag').textContent=userName;
+
+  const grid=document.getElementById('nav-grid');
+  grid.innerHTML='';
+  questions.forEach((_,i)=>{
+    const btn=document.createElement('button');
+    btn.className='nav-btn'; btn.id='nav-'+i;
+    btn.textContent=i+1;
+    btn.onclick=()=>{currentQ=i;renderQuestion()};
+    grid.appendChild(btn);
+  });
+
+  clearInterval(timerInterval);
+  timeLeft=time;
+  if(time>0){
+    updateTimer();
+    timerInterval=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearInterval(timerInterval);finishExam();}if(timeLeft<=60)document.getElementById('timer-display').classList.add('urgent');},1000);
+  }else{document.getElementById('timer-display').textContent='∞'}
+
+  showScreen('screen-exam');
+  renderQuestion();
+}
+
+function updateTimer(){
+  const m=Math.floor(timeLeft/60).toString().padStart(2,'0');
+  const s=(timeLeft%60).toString().padStart(2,'0');
+  document.getElementById('timer-display').textContent=m+':'+s;
+}
+
+// ═══════════════════════════
+// RENDER QUESTION
+// ═══════════════════════════
+function parseWrittenText(text){
+  return text
+    .replace(/\[A:([^\]]+)\]/g,'<span class="underline-a">$1</span><sup style="font-size:9px;font-weight:800;color:#1a56db;margin-left:2px">(A)</sup>')
+    .replace(/\[B:([^\]]+)\]/g,'<span class="underline-b">$1</span><sup style="font-size:9px;font-weight:800;color:#7c3aed;margin-left:2px">(B)</sup>')
+    .replace(/\[C:([^\]]+)\]/g,'<span class="underline-c">$1</span><sup style="font-size:9px;font-weight:800;color:#059669;margin-left:2px">(C)</sup>')
+    .replace(/\[D:([^\]]+)\]/g,'<span class="underline-d">$1</span><sup style="font-size:9px;font-weight:800;color:#dc2626;margin-left:2px">(D)</sup>');
+}
+
+function renderQuestion(){
+  const q=questions[currentQ];
+  const answered=answers[currentQ]!==undefined;
+  const selected=answers[currentQ];
+
+  document.getElementById('progress-fill').style.width=((currentQ+1)/questions.length*100)+'%';
+
+  questions.forEach((_,i)=>{
+    const btn=document.getElementById('nav-'+i);
+    btn.className='nav-btn';
+    if(i===currentQ) btn.classList.add('current');
+    else if(answers[i]!==undefined) btn.classList.add('answered');
+  });
+
+  const diffClass={Easy:'diff-easy',Medium:'diff-medium',Hard:'diff-hard'};
+  const isWritten=q.category&&q.category.toLowerCase().includes('written');
+
+  let passageHTML='';
+  if(q.passage&&q.passage.trim()){
+    passageHTML=`<div class="passage-box">
+      <div class="passage-label">📄 Passage</div>
+      ${q.passage}
+    </div>`;
+  }
+
+  let grammarHTML='';
+  if(q.grammar_rule&&q.grammar_rule.trim()){
+    grammarHTML=`<div class="grammar-rule-box ${answered?'show':''}">
+      <div class="grammar-rule-label">📐 Grammar Rule Tested</div>
+      <div class="grammar-rule-text">${q.grammar_rule}</div>
+    </div>`;
+  }
+
+  const qTextContent=isWritten ? parseWrittenText(q.text) : q.text;
+  const borderColor=isWritten?'#7c3aed':q.passage?'#f59e0b':'#1a56db';
+
+  let optionsHTML='';
+  ['A','B','C','D'].forEach(letter=>{
+    let cls='option-btn';
+    if(answered){
+      if(letter===q.answer) cls+=' correct';
+      else if(letter===selected) cls+=' wrong';
+    } else if(letter===selected) cls+=' selected';
+
+    optionsHTML+=`<button class="${cls}" onclick="selectAnswer('${letter}')" ${answered?'disabled':''}>
+      <div class="option-letter">${letter}</div>
+      <div class="option-text">${q.options[letter]}</div>
+    </button>`;
+  });
+
+  document.getElementById('question-area').innerHTML=`
+    <div class="q-header">
+      <span class="q-number">Soal ${currentQ+1} / ${questions.length}</span>
+      <span class="q-category">${q.category}</span>
+      <span class="q-difficulty ${diffClass[q.difficulty]||'diff-medium'}">${q.difficulty}</span>
+      ${q.grammar_rule&&q.grammar_rule.trim()?`<span class="q-exam-tag">📐 ${q.grammar_rule}</span>`:''}
+    </div>
+    ${passageHTML}
+    <div class="q-text" style="border-left-color:${borderColor}">${qTextContent}</div>
+    <div class="options-list">${optionsHTML}</div>
+    <div class="explanation-box ${answered?'show':''}">
+      <div class="explanation-title">💡 Pembahasan & Aturan Grammar</div>
+      <div class="explanation-text">${q.explanation}</div>
+    </div>
+    ${grammarHTML}
+    <div class="exam-footer">
+      <button class="btn-nav" onclick="prevQ()" ${currentQ===0?'disabled':''}>← Sebelumnya</button>
+      <span style="font-size:12px;color:var(--gray)">${Object.keys(answers).length}/${questions.length} dijawab</span>
+      ${currentQ<questions.length-1
+        ?`<button class="btn-nav" onclick="nextQ()">Selanjutnya →</button>`
+        :`<button class="btn-submit-exam" onclick="finishExam()">✓ Lihat Hasil</button>`}
+    </div>`;
+}
+
+function selectAnswer(l){if(answers[currentQ]!==undefined)return;answers[currentQ]=l;renderQuestion();}
+function prevQ(){if(currentQ>0){currentQ--;renderQuestion();}}
+function nextQ(){if(currentQ<questions.length-1){currentQ++;renderQuestion();}}
+
+// ═══════════════════════════
+// FINISH & RESULTS
+// ═══════════════════════════
+function finishExam(){
+  clearInterval(timerInterval);
+  const total=questions.length;
+  const answered=Object.keys(answers).length;
+  let correct=0;
+  questions.forEach((q,i)=>{if(answers[i]===q.answer)correct++;});
+  const wrong=answered-correct;
+  const skipped=total-answered;
+  const pct=Math.round(correct/total*100);
+
+  const toeflStructureEstimate=Math.round(20+((correct/total)*30));
+  const toeflTotal=Math.round(430+((correct/total)*120));
+  const ieltsEstimate=correct/total>=.85?'7.5-8.0':correct/total>=.70?'6.5-7.0':correct/total>=.55?'6.0':'5.0-5.5';
+
+  let emoji,title,sub;
+  if(pct>=85){emoji='🏆';title='Luar Biasa!';sub='Skor kamu sudah di level target!';}
+  else if(pct>=70){emoji='🎯';title='Bagus Sekali!';sub='Terus latihan, kamu hampir sampai!';}
+  else if(pct>=55){emoji='📈';title='Cukup Bagus!';sub='Masih ada ruang untuk meningkat.';}
+  else{emoji='💪';title='Tetap Semangat!';sub='Ulangi materi dan coba lagi!';}
+
+  const r=54,circ=2*Math.PI*r,dash=(pct/100)*circ;
+  const sc=pct>=70?'#10b981':pct>=55?'#f59e0b':'#ef4444';
+
+  let rows='';
+  questions.forEach((q,i)=>{
+    const ua=answers[i];
+    const ok=ua===q.answer;
+    const miss=ua===undefined;
+    const badge=miss?`<span class="rb-badge rb-skip">Dilewati</span>`:ok?`<span class="rb-badge rb-correct">✓ Benar</span>`:`<span class="rb-badge rb-wrong">✗ Salah (${ua}→${q.answer})</span>`;
+    rows+=`<div class="rb-row">
+      <div class="rb-q"><b>Soal ${i+1}</b> · <span style="color:var(--gray);font-size:12px">${q.category}</span></div>
+      ${badge}
+      <span style="font-size:11px;color:var(--gray)">${q.difficulty}</span>
+    </div>`;
+  });
+
+  document.getElementById('result-card').innerHTML=`
+    <span class="result-emoji">${emoji}</span>
+    <div class="result-title">${title}</div>
+    <div class="result-sub">Hei <b>${userName}</b>! ${sub}</div>
+    <div class="score-circle">
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="12"/>
+        <circle cx="70" cy="70" r="${r}" fill="none" stroke="${sc}" stroke-width="12" stroke-dasharray="${dash} ${circ}" stroke-linecap="round"/>
+      </svg>
+      <div class="score-num" style="color:${sc}">${pct}</div>
+      <div class="score-lbl">Nilai</div>
+    </div>
+    <div class="toefl-estimate">
+      <div class="te-label">📊 Estimasi Skor Ujian</div>
+      <div class="te-scores">
+        <div class="te-item"><div class="ti-num">${toeflTotal}</div><div class="ti-lbl">TOEFL ITP Est.</div></div>
+        <div class="te-item"><div class="ti-num">${ieltsEstimate}</div><div class="ti-lbl">IELTS Band Est.</div></div>
+        <div class="te-item"><div class="ti-num">${correct}/${total}</div><div class="ti-lbl">Jawaban Benar</div></div>
+      </div>
+    </div>
+    <div class="result-stats">
+      <div class="result-stat"><div class="rs-num" style="color:var(--green)">${correct}</div><div class="rs-lbl">Benar</div></div>
+      <div class="result-stat"><div class="rs-num" style="color:var(--red)">${wrong}</div><div class="rs-lbl">Salah</div></div>
+      <div class="result-stat"><div class="rs-num" style="color:var(--gray)">${skipped}</div><div class="rs-lbl">Dilewati</div></div>
+    </div>
+    <div class="result-breakdown">
+      <div class="rb-header"><span>Soal</span><span>Status</span><span>Level</span></div>
+      ${rows}
+    </div>
+    <div class="result-actions">
+      <button class="btn-retry" onclick="goRetry()">🔄 Mode yang Sama</button>
+      <button class="btn-home" onclick="goHome()">🏠 Ganti Mode</button>
+    </div>`;
+
+  showScreen('screen-result');
+}
+
+function goRetry(){showScreen('screen-mode');}
+function goHome(){
+  selectedMode=null;
+  document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('selected'));
+  const btn=document.getElementById('btn-start');
+  btn.disabled=true;btn.textContent='Pilih mode terlebih dahulu';
+  showScreen('screen-mode');
+}
+</script>
+</body>
+</html>
